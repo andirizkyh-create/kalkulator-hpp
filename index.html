@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#087F73" />
+  <title>Kalkulator HPP UMKM — MVP</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-visual">
+      <div class="brand-lockup">
+        <img src="assets/logo.svg" alt="Logo Kalkulator HPP UMKM" class="brand-logo" />
+        <div><strong>Kalkulator HPP UMKM</strong><span>Harga tepat, usaha lebih sehat.</span></div>
+      </div>
+      <div class="hero-copy">
+        <span class="eyebrow">APLIKASI KEUANGAN UMKM</span>
+        <h1>Hitung HPP, tentukan harga jual, dan pahami keuntungan usaha.</h1>
+        <p>Prototipe MVP untuk usaha manufaktur, perdagangan/retail, dan jasa. Semua data tersimpan lokal di perangkat Anda.</p>
+        <div class="hero-benefits">
+          <span>✓ Kalkulator bertahap</span><span>✓ Margin &amp; markup</span><span>✓ BEP</span><span>✓ Cetak laporan</span>
+        </div>
+      </div>
+      <div class="hero-cards">
+        <div class="mini-stat"><small>Contoh HPP/unit</small><b>Rp28.000</b><span>100 botol produksi</span></div>
+        <div class="mini-stat accent"><small>Harga jual rekomendasi</small><b>Rp40.000</b><span>Margin 30%</span></div>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div class="mobile-brand">
+          <img src="assets/logo.svg" alt="" />
+          <strong>Kalkulator HPP UMKM</strong>
+        </div>
+        <div class="auth-tabs" role="tablist">
+          <button id="tab-login" class="auth-tab active" type="button">Masuk</button>
+          <button id="tab-register" class="auth-tab" type="button">Daftar</button>
+        </div>
+
+        <form id="login-form" class="auth-form">
+          <div>
+            <h2>Selamat datang kembali</h2>
+            <p>Masuk untuk melanjutkan perhitungan usaha.</p>
+          </div>
+          <label>Email
+            <input id="login-email" type="email" autocomplete="email" placeholder="nama@email.com" required />
+          </label>
+          <label>Kata sandi
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter" required minlength="6" />
+          </label>
+          <button class="btn btn-primary btn-block" type="submit">Masuk</button>
+          <button id="demo-login" class="btn btn-secondary btn-block" type="button">Masuk dengan akun demo</button>
+          <p class="small-note">Akun demo: <b>demo@umkm.id</b> / <b>demo123</b></p>
+        </form>
+
+        <form id="register-form" class="auth-form hidden">
+          <div>
+            <h2>Buat akun UMKM</h2>
+            <p>Data akun disimpan di browser untuk keperluan prototipe.</p>
+          </div>
+          <label>Nama lengkap
+            <input id="register-name" type="text" autocomplete="name" placeholder="Nama pemilik usaha" required />
+          </label>
+          <label>Nomor WhatsApp
+            <input id="register-phone" type="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required />
+          </label>
+          <label>Email
+            <input id="register-email" type="email" autocomplete="email" placeholder="nama@email.com" required />
+          </label>
+          <label>Kata sandi
+            <input id="register-password" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter" required minlength="6" />
+          </label>
+          <label class="checkbox-label"><input id="register-consent" type="checkbox" required /> Saya menyetujui penggunaan data lokal untuk prototipe.</label>
+          <button class="btn btn-primary btn-block" type="submit">Buat akun</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/logo.svg" alt="" />
+        <div><strong>Kalkulator</strong><span>HPP UMKM</span></div>
+      </div>
+      <nav class="sidebar-nav" aria-label="Navigasi utama">
+        <button class="nav-item active" data-page="dashboard"><span>⌂</span>Dashboard</button>
+        <button class="nav-item" data-page="calculator"><span>▦</span>Kalkulator HPP</button>
+        <button class="nav-item" data-page="products"><span>□</span>Produk &amp; Layanan</button>
+        <button class="nav-item" data-page="history"><span>↻</span>Riwayat</button>
+        <button class="nav-item" data-page="reports"><span>▤</span>Laporan</button>
+        <button class="nav-item" data-page="business"><span>♙</span>Profil Usaha</button>
+        <button class="nav-item" data-page="guide"><span>?</span>Panduan</button>
+        <button class="nav-item" data-page="admin"><span>⚙</span>Admin Dasar</button>
+      </nav>
+      <div class="sidebar-user">
+        <div class="avatar" id="sidebar-avatar">U</div>
+        <div><strong id="sidebar-user-name">Pengguna</strong><span id="sidebar-business-name">Usaha belum diisi</span></div>
+      </div>
+      <button id="logout-button" class="nav-item logout"><span>⇥</span>Keluar</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button id="mobile-menu-button" class="icon-button mobile-only" type="button" aria-label="Buka menu">☰</button>
+        <div>
+          <h1 id="page-title">Dashboard</h1>
+          <p id="page-subtitle">Ringkasan perhitungan dan kondisi usaha.</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="quick-calc-button" class="btn btn-primary" type="button">＋ Perhitungan Baru</button>
+          <div class="avatar" id="top-avatar">U</div>
+        </div>
+      </header>
+
+      <section id="page-dashboard" class="page active"></section>
+      <section id="page-calculator" class="page"></section>
+      <section id="page-products" class="page"></section>
+      <section id="page-history" class="page"></section>
+      <section id="page-reports" class="page"></section>
+      <section id="page-business" class="page"></section>
+      <section id="page-guide" class="page"></section>
+      <section id="page-admin" class="page"></section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-card">
+      <header><h2 id="modal-title">Detail</h2><button class="icon-button" data-close-modal="true" type="button">×</button></header>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
